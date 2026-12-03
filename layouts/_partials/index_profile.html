@@ -1,0 +1,17 @@
+{{- $profile := site.Params.profileMode -}}
+<div class="profile">
+    {{- with $profile }}
+    <div class="profile_inner">
+        {{- with .imageUrl }}
+        {{- $src := . -}}
+        {{- if not (urls.Parse .).IsAbs }}{{ $src = . | relURL }}{{ end -}}
+        <img draggable="false" src="{{ $src }}" alt="{{ $profile.imageTitle | default "profile image" }}"
+            title="{{ $profile.imageTitle }}" height="{{ $profile.imageHeight | default 150 }}"
+            width="{{ $profile.imageWidth | default 150 }}" />
+        {{- end }}
+        <h1>{{ .title | default site.Title | markdownify }}</h1>
+        <span>{{ .subtitle | markdownify }}</span>
+        {{- partial "social_icons.html" . -}}
+    </div>
+    {{- end }}
+</div>

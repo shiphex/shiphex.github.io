@@ -1,0 +1,16 @@
+{{- $sections := site.Params.mainSections | default (slice "demos" "notes") -}}
+{{- $pages := where site.RegularPages "Section" "in" $sections -}}
+{{- with $pages.ByWeight }}
+<div class="home-cards">
+  {{- range . }}
+  <a class="home-card" href="{{ .RelPermalink }}">
+    <span class="home-card-kicker">{{ with .CurrentSection }}{{ .Title }}{{ end }}</span>
+    <span class="home-card-title">{{ .Title }}</span>
+    <span class="home-card-summary">{{ with .Params.summary }}{{ . | plainify }}{{ else }}{{ .Summary | plainify }}{{ end }}</span>
+    {{- with .Params.tags }}
+    <span class="home-card-tags">{{ range . }}<span>#{{ . }}</span>{{ end }}</span>
+    {{- end }}
+  </a>
+  {{- end }}
+</div>
+{{- end }}

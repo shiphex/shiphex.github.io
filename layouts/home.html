@@ -1,0 +1,17 @@
+{{- define "main" }}
+  {{- if site.Params.profileMode.enabled }}
+    <div class="home-layout">
+      <aside class="home-sidebar" aria-label="个人名片">
+        {{- partial "index_profile.html" . }}
+      </aside>
+
+      <div class="home-main">
+        {{- with .Content }}
+          <section class="home-content post-content md-content">
+            {{ . }}
+          </section>
+        {{- end }}
+      </div>
+    </div>
+  {{- end }}
+{{- end }}

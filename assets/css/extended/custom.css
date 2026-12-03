@@ -1,0 +1,320 @@
+/* ==========================================================================
+   顶部导航：只保留菜单和主题切换，不显示姓名
+   ========================================================================== */
+.header .menu {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.header .logo-switches {
+    order: 2;
+    flex: 0 0 auto;
+    align-self: center;
+    align-items: center;
+}
+
+/* ==========================================================================
+   首页：左侧固定名片 + 右侧正文
+   ========================================================================== */
+body.home .main {
+    max-width: none;
+    padding: 0;
+}
+
+.home-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
+    gap: 0;
+    width: 100%;
+    max-width: calc(var(--nav-width) + var(--gap) * 2);
+    margin: 0 auto;
+    padding: calc(var(--gap) * 1.5) var(--gap) calc(var(--gap) * 3);
+    align-items: start;
+}
+
+.home-sidebar {
+    position: sticky;
+    top: var(--gap);
+    align-self: start;
+    max-height: calc(100vh - var(--gap) * 2);
+    overflow-y: auto;
+    padding-right: var(--gap);
+    scrollbar-width: thin;
+}
+
+.home-sidebar .profile {
+    display: block;
+    min-height: 0;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+}
+
+.home-sidebar .profile .profile_inner {
+    width: 100%;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.8rem;
+    max-width: none;
+    padding: 0;
+}
+
+.home-sidebar .profile img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+}
+
+.home-sidebar .profile h1 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.home-sidebar .profile .profile_inner > span {
+    max-width: none;
+    color: var(--secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.home-sidebar .profile .social-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+}
+
+.home-sidebar .profile .social-icons a {
+    padding: 6px;
+}
+
+.home-sidebar .profile .social-icons a svg {
+    width: 20px;
+    height: 20px;
+}
+
+.home-main {
+    min-width: 0;
+    padding-left: var(--gap);
+    border-left: 1px solid var(--border);
+}
+
+.home-content {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.home-content > h2:first-child {
+    margin-top: 0;
+}
+
+.home-content h2 {
+    margin-top: calc(var(--gap) * 1.35);
+}
+
+.home-content table {
+    width: 100%;
+}
+
+/* ==========================================================================
+   首页核心交付卡片
+   ========================================================================== */
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0;
+}
+
+.home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem 1.05rem;
+    color: inherit;
+    text-decoration: none;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.home-card:hover,
+.home-card:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--tertiary);
+}
+
+.home-card-kicker {
+    font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.home-card-title {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.home-card-summary {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--secondary);
+}
+
+.home-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+/* ==========================================================================
+   MkDocs admonition -> Hugo alert 短代码
+   ========================================================================== */
+.admonition {
+    --admonition-accent: #3b82f6;
+    margin: 1.25rem 0;
+    padding: 0.85rem 1rem;
+    background: var(--code-bg);
+    border-left: 3px solid var(--admonition-accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.admonition-title {
+    margin: 0 0 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--admonition-accent);
+}
+
+.admonition-content > :first-child {
+    margin-top: 0;
+}
+
+.admonition-content > :last-child {
+    margin-bottom: 0;
+}
+
+.admonition-note {
+    --admonition-accent: #3b82f6;
+}
+
+.admonition-tip {
+    --admonition-accent: #10b981;
+}
+
+.admonition-warning {
+    --admonition-accent: #d97706;
+}
+
+.admonition-danger {
+    --admonition-accent: #ef4444;
+}
+
+.admonition-info {
+    --admonition-accent: #8b5cf6;
+}
+
+[data-theme="dark"] .admonition-note {
+    --admonition-accent: #60a5fa;
+}
+
+[data-theme="dark"] .admonition-tip {
+    --admonition-accent: #34d399;
+}
+
+[data-theme="dark"] .admonition-warning {
+    --admonition-accent: #fbbf24;
+}
+
+[data-theme="dark"] .admonition-danger {
+    --admonition-accent: #f87171;
+}
+
+[data-theme="dark"] .admonition-info {
+    --admonition-accent: #a78bfa;
+}
+
+/* ==========================================================================
+   时间轴归档：给年份/月份分组一点“工程日志”的观感
+   ========================================================================== */
+.archive-year-header,
+.archive-month-header {
+    font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace;
+}
+
+.archive-entry {
+    border-left: 2px solid var(--border);
+    padding-left: 1rem;
+    margin-left: 0.15rem;
+    transition: border-color 0.2s ease;
+}
+
+.archive-entry:hover {
+    border-left-color: var(--tertiary);
+}
+
+/* 窄屏下卡片单列，名片回到顶部并居中 */
+@media (max-width: 960px) {
+    .home-layout {
+        grid-template-columns: 1fr;
+        gap: var(--gap);
+        padding-top: var(--gap);
+    }
+
+    .home-sidebar {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        padding-right: 0;
+    }
+
+    .home-main {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .home-sidebar .profile .profile_inner {
+        align-items: center;
+        text-align: center;
+    }
+
+    .home-sidebar .profile .social-icons {
+        justify-content: center;
+    }
+
+    .home-sidebar .profile .profile_inner > span {
+        max-width: 640px;
+    }
+}
+
+/* 移动端导航：压缩间距，让主题切换按钮和菜单留在同一行 */
+@media (max-width: 768px) {
+    .header .menu {
+        column-gap: 0.7rem;
+    }
+
+    .header .menu a {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-cards {
+        grid-template-columns: 1fr;
+    }
+}

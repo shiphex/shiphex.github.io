@@ -1,0 +1,12 @@
+{{- $type := .Get "type" | default "note" -}}
+{{- if not (in (slice "note" "tip" "warning" "danger" "info") $type) -}}
+  {{- $type = "note" -}}
+{{- end -}}
+{{- $defaultTitles := dict "note" "说明" "tip" "提示" "warning" "注意" "danger" "警告" "info" "信息" -}}
+{{- $title := .Get "title" | default (index $defaultTitles $type) -}}
+<aside class="admonition admonition-{{ $type }}">
+  <p class="admonition-title">{{ $title }}</p>
+  <div class="admonition-content">
+    {{- .Inner | .Page.RenderString (dict "display" "block") -}}
+  </div>
+</aside>

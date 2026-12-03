@@ -1,0 +1,154 @@
+# ============================================================================
+# 站点基础信息
+# ============================================================================
+# 本地默认 http://127.0.0.1:1313/；
+# CI 会用 actions/configure-pages 计算出的真实地址通过 --baseURL 覆盖。
+baseURL = "http://127.0.0.1:1313/"
+locale = "zh-CN"
+defaultContentLanguage = "zh"
+title = "Hao Zhou | Embedded & Edge AI"
+theme = "PaperMod"
+
+enableRobotsTXT = true
+hasCJKLanguage = true
+enableEmoji = true
+copyright = "Copyright © 2026 Hao Zhou"
+
+# 首页额外输出 JSON，供 PaperMod 的 Fuse.js 搜索索引使用
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
+# 标签 / 分类系统
+[taxonomies]
+tag = "tags"
+category = "categories"
+
+[pagination]
+pagerSize = 10
+
+# ============================================================================
+# 主题参数
+# ============================================================================
+[params]
+env = "production"
+description = "Hao Zhou 的个人作品集 —— 嵌入式系统与端侧 AI 部署"
+author = "Hao Zhou"
+keywords = ["嵌入式", "端侧 AI", "ESP32", "STM32", "TFLite", "ONNX", "工程复盘"]
+DateFormat = "2006-01-02"
+
+# 深浅色：跟随系统，同时保留右上角手动切换按钮
+defaultTheme = "auto"
+disableThemeToggle = false
+
+# 阅读体验与工程向功能
+ShowCodeCopyButtons = true
+ShowReadingTime = true
+ShowWordCount = true
+ShowShareButtons = false
+ShowPostNavLinks = true
+ShowBreadCrumbs = true
+ShowToc = true
+TocOpen = false
+ShowRssButtonInSectionTermList = true
+
+# 只把 demos / notes 作为“文章”参与首页列表、归档和搜索
+mainSections = ["demos", "notes"]
+
+[params.assets]
+favicon = "favicon.svg"
+theme_color = "#111827"
+msapplication_TileColor = "#111827"
+
+# ============================================================================
+# 个人名片首屏（Profile Mode）
+# ============================================================================
+[params.profileMode]
+enabled = true
+title = "Hao Zhou"
+subtitle = "嵌入式系统 · 端侧 AI 部署 | 把模型从训练框架搬到 MCU 与边缘设备"
+imageUrl = "images/avatar.jpg"
+imageTitle = "Hao Zhou"
+imageWidth = 160
+imageHeight = 160
+
+# ============================================================================
+# 社交图标
+# ============================================================================
+[[params.socialIcons]]
+name = "github"
+url = "https://github.com/shiphex"
+
+[[params.socialIcons]]
+name = "email"
+url = "mailto:zhmsolone@outlook.com"
+
+# ============================================================================
+# 搜索（Fuse.js）
+# ============================================================================
+[params.fuseOpts]
+isCaseSensitive = false
+shouldSort = true
+location = 0
+distance = 1000
+threshold = 0.4
+minMatchCharLength = 1
+limit = 20
+keys = ["title", "permalink", "summary", "content"]
+
+# ============================================================================
+# 顶部导航栏
+# ============================================================================
+[[menu.main]]
+name = "首页"
+url = "/"
+weight = 10
+
+[[menu.main]]
+name = "微交付项目"
+url = "/demos/"
+weight = 20
+
+[[menu.main]]
+name = "工程复盘"
+url = "/notes/"
+weight = 30
+
+[[menu.main]]
+name = "时间轴归档"
+url = "/archives/"
+weight = 40
+
+[[menu.main]]
+name = "搜索"
+url = "/search/"
+weight = 50
+
+# ============================================================================
+# Markdown / 代码高亮
+# ============================================================================
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      # 允许在 Markdown 里写少量 HTML（迁移期的卡片、<details> 等）
+      unsafe = true
+    [markup.goldmark.extensions]
+      definitionList = true
+      footnote = true
+      linkify = true
+      strikethrough = true
+      table = true
+      taskList = true
+      typographer = true
+
+  # PaperMod 要求 noClasses = false，配色由主题自带的 Chroma 样式提供
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    anchorLineNos = false
+
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false

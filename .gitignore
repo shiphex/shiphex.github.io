@@ -12,3 +12,7 @@ Thumbs.db
 
 # 本地环境变量
 .env
+
+# 从 minimind_reproduce 同步的笔记（构建前用 scripts/import_minimind_notes.py 生成）
+/content/notes/minimind/
+/external/minimind_reproduce/

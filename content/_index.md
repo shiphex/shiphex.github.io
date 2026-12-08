@@ -14,7 +14,7 @@ summary: "Embedded Systems · AI Systems · Edge Intelligence：嵌入式系统�
 - **底层系统**：Embedded Linux、RT-Linux、驱动、通信总线。
 - **AI 系统**：模型推理、端侧部署、量化、资源与性能优化。
 - **AI 应用**：Agent Harness、RAG、LoRA、数据集构建。
-- **软件工程**：SDD、Benchmark、Trace、测试、AI 辅助开发。
+- **软件工程**：SDD、Benchmark、Trace、AI 辅助开发。
 - **具身智能**：机器人控制、软硬件系统集成。
 
 ## 工具链

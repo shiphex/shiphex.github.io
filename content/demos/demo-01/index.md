@@ -4,7 +4,7 @@ date: 2026-12-03T21:00:00+08:00
 draft: false
 weight: 10
 tags: ["ESP32", "端侧 AI", "TFLite Micro", "I2S"]
-categories: ["微交付"]
+categories: ["项目"]
 summary: >-
   ESP32 + I2S 麦克风 + TFLite Micro 的端侧语音唤醒最小闭环：硬件清单、实测指标、
   核心代码与踩坑总结。
@@ -15,7 +15,7 @@ ShowReadingTime: true
 ShowCodeCopyButtons: true
 ---
 
-> 微交付 #01 · 一个可复现的端侧语音唤醒最小闭环：ESP32 + I2S 麦克风 + 轻量关键词识别模型。
+> 项目 #01 · 一个可复现的端侧语音唤醒最小闭环：ESP32 + I2S 麦克风 + 轻量关键词识别模型。
 
 ## 1. 硬件 / 环境清单
 

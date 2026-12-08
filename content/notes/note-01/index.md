@@ -4,7 +4,7 @@ date: 2026-12-03T21:10:00+08:00
 draft: false
 weight: 20
 tags: ["交叉编译", "ARM64", "CMake", "工具链"]
-categories: ["工程复盘"]
+categories: ["文章"]
 summary: >-
   一次 ARM64 交叉编译环境问题的定位过程：从链接器报错到工具链缺包，
   以及一套可复用的排查清单。
@@ -15,7 +15,7 @@ ShowReadingTime: true
 ShowCodeCopyButtons: true
 ---
 
-> 工程复盘 #01 · 记录一次 ARM 交叉编译环境问题的定位过程，以及可复用的排查清单。
+> 文章 #01 · 记录一次 ARM 交叉编译环境问题的定位过程，以及可复用的排查清单。
 
 ## 背景
 

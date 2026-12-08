@@ -33,7 +33,7 @@ pagerSize = 10
 env = "production"
 description = "Hao Zhou 的个人作品集 —— 嵌入式系统与端侧 AI 部署"
 author = "Hao Zhou"
-keywords = ["嵌入式", "端侧 AI", "ESP32", "STM32", "TFLite", "ONNX", "工程复盘"]
+keywords = ["嵌入式", "端侧 AI", "ESP32", "STM32", "TFLite", "ONNX", "技术文章"]
 DateFormat = "2006-01-02"
 
 # 深浅色：跟随系统，同时保留右上角手动切换按钮
@@ -104,12 +104,12 @@ url = "/"
 weight = 10
 
 [[menu.main]]
-name = "微交付项目"
+name = "项目"
 url = "/demos/"
 weight = 20
 
 [[menu.main]]
-name = "工程复盘"
+name = "文章"
 url = "/notes/"
 weight = 30
 

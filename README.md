@@ -1,11 +1,11 @@
 # Personal Homepage
 
-「嵌入式 + 端侧 AI」个人作品集：真实工程微交付、项目文档与踩坑复盘。
+「嵌入式 + 端侧 AI」个人作品集：真实工程项目、技术文档与踩坑复盘。
 
 当前技术栈：**[Hugo](https://gohugo.io/) + [PaperMod](https://github.com/adityatelange/hugo-PaperMod)**，纯静态生成，部署到 GitHub Pages。不再依赖 Python、MkDocs、uv 或 `gh-pages` 分支。
 
 - 首页：左侧粘性 Profile 名片 + 右侧技能表与核心交付卡片
-- 顶部导航：首页 / 微交付项目 / 工程复盘 / 时间轴归档 / 搜索
+- 顶部导航：首页 / 项目 / 文章 / 时间轴归档 / 搜索
 - 深浅色：跟随系统自动切换，保留手动切换按钮
 - 代码块：Chroma 语法高亮 + 一键复制
 - 内容系统：标签、分类、按年月归档、Fuse.js 全文搜索
@@ -136,7 +136,7 @@ hugo --gc --minify
 │   ├── search.md                # 搜索页（layout: search）
 │   ├── archives.md              # 时间轴归档页（layout: archives）
 │   ├── demos/
-│   │   ├── _index.md            # 微交付栏目说明
+│   │   ├── _index.md            # 项目栏目说明
 │   │   └── demo-01/
 │   │       ├── index.md         # 项目正文
 │   │       └── demo-01-demo.gif # Page Bundle 图片，相对路径引用
@@ -167,7 +167,7 @@ hugo --gc --minify
 
 ## 4. 新增内容
 
-### 微交付 / 工程复盘
+### 项目 / 文章
 
 ```bash
 hugo new content demos/demo-02/index.md
@@ -195,7 +195,7 @@ date: 2026-12-03T21:00:00+08:00
 draft: false
 weight: 10
 tags: ["ESP32", "端侧 AI", "TFLite Micro", "I2S"]
-categories: ["微交付"]
+categories: ["项目"]
 summary: "一句话说明交付内容、硬件平台与实测结论。"
 description: "用于 SEO 和列表摘要的补充描述。"
 ShowToc: true
@@ -271,7 +271,7 @@ INMP441 为 3.3 V 器件，切勿接 5 V。
 | 需求 | 配置 |
 | --- | --- |
 | 个人名片首屏 | `[params.profileMode]` + `enabled = true` |
-| 顶部导航 | `[[menu.main]]` 五条：首页 / 微交付项目 / 工程复盘 / 时间轴归档 / 搜索 |
+| 顶部导航 | `[[menu.main]]` 五条：首页 / 项目 / 文章 / 时间轴归档 / 搜索 |
 | 深浅色自动切换 | `defaultTheme = "auto"`，`disableThemeToggle = false` |
 | 代码高亮 + 复制 | `[markup.highlight]` + `ShowCodeCopyButtons = true` |
 | 搜索 | `[outputs] home = [..., "JSON"]` + `content/search.md` |

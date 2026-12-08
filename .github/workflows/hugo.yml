@@ -3,9 +3,6 @@ name: Deploy Hugo site to GitHub Pages
 on:
   push:
     branches: ["main"]
-  # 每天定时重建，让 00_Note 的更新自动同步到「文章」
-  schedule:
-    - cron: "0 18 * * *"
   workflow_dispatch:
 
 # 允许 GITHUB_TOKEN 发布 Pages
@@ -45,12 +42,6 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
-
-      # 拉取 minimind_reproduce 的最新笔记，并生成 content/notes/minimind/
-      - name: Sync minimind notes
-        run: |
-          git clone --quiet https://github.com/shiphex/minimind_reproduce.git external/minimind_reproduce
-          python3 scripts/import_minimind_notes.py
 
       # baseURL 由 GitHub Pages 自动计算：
       # - 用户主页仓库：https://<user>.github.io/

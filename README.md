@@ -142,15 +142,12 @@ hugo --gc --minify
 │   │   └── demo-02/
 │   │       └── index.md         # 项目正文
 │   ├── notes/
-│   │   ├── _index.md
-│   │   └── minimind/            # 从 00_Note 自动同步（git 忽略，构建前生成）
+│   │   └── _index.md
 │   ├── columns/
 │   │   ├── _index.md            # 专栏总览页
 │   │   └── minimind/_index.md   # 单个专栏的标题/简介/排序
 │   ├── tags/_index.md           # 标签索引页（中文标题）
 │   └── categories/_index.md     # 分类索引页（中文标题）
-├── scripts/
-│   └── import_minimind_notes.py # 把 minimind_reproduce/00_Note 同步为「文章」
 ├── static/
 │   ├── images/avatar.jpg        # Profile 头像
 │   └── favicon.*                # 站点图标
@@ -194,24 +191,6 @@ Hugo 会把它输出为带 `baseURL` 的地址，例如：
 https://<user>.github.io/<repo>/demos/demo-02/demo-02-demo.gif
 ```
 
-### 同步 minimind 的 00_Note 笔记
-
-「文章」中的 minimind 笔记不手工维护，构建前从
-[shiphex/minimind_reproduce](https://github.com/shiphex/minimind_reproduce) 的 `00_Note/` 生成：
-
-```bash
-git clone https://github.com/shiphex/minimind_reproduce.git external/minimind_reproduce
-python scripts/import_minimind_notes.py   # 输出 content/notes/minimind/
-```
-
-- 脚本会为每篇笔记补齐 front matter（标题、首提交日期、标签、摘要）、去掉正文首个一级标题、
-  把相对图片路径改写为 GitHub raw 链接。
-- `external/minimind_reproduce/` 与 `content/notes/minimind/` 都被 `.gitignore` 忽略，
-  不需要提交生成结果；`python scripts/import_minimind_notes.py` 会整体重建该目录。
-- 生成的笔记使用 `math: true` 加载 KaTeX，`homeCard: false` 避免首页卡片被刷屏。
-- CI 每次构建都会重新克隆笔记仓库；工作流还配置了每日定时构建，仓库更新后文章会自动跟进。
-- 新增笔记若需要更友好的标题 / 标签 / slug，在脚本的 `META` 字典中补一条即可。
-
 ### 专栏
 
 「专栏」用 Hugo 的 taxonomy 实现，类似 B 站合集 / 知乎专栏：内容加上
@@ -224,8 +203,8 @@ columns: ["minimind"]
 
 - 新增专栏：在 `content/columns/<标识>/_index.md` 里设置 `title`、`description`、`weight`，
   正文可写专栏导语；专栏页会按 `weight` 排序并展示收录内容。
-- 目前已有 `minimind`（minimind 复现）专栏，系列笔记由同步脚本自动打上
-  `columns: ["minimind"]`；新增专栏时同步添加 `content/columns/<标识>/_index.md`。
+- 目前已有 `minimind`（minimind 复现）专栏；新增专栏时在
+  `content/columns/<标识>/_index.md` 中创建对应页面即可。
 - 项目与文章页会在文末显示「收录于专栏」入口；专栏页先列项目、再列文章。
 
 ### 标准 Front Matter
@@ -251,6 +230,7 @@ ShowCodeCopyButtons: true
 - `draft: true` 的文章默认不发布；本地 `hugo server -D` 可预览。
 - `tags` 会自动生成 `/tags/<tag>/` 页面；`categories` 同理。索引页标题在 `content/tags/_index.md` 和 `content/categories/_index.md` 中维护。
 - 不要再在正文写一级标题 `# ...`，标题由 Front Matter 的 `title` 渲染。
+- 需要数学公式时在 Front Matter 加 `math: true`，页面会按需加载 KaTeX。
 
 ---
 

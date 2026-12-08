@@ -268,6 +268,17 @@ body.home .main {
     border-left-color: var(--tertiary);
 }
 
+/* 面包屑：把当前页也作为最后一级显示出来，并与主标题拉开距离 */
+.breadcrumbs {
+    margin-top: -12px;
+    margin-bottom: 24px;
+}
+
+.breadcrumbs a[aria-current="page"] {
+    color: var(--primary);
+    font-weight: 500;
+}
+
 /* 窄屏下卡片单列，名片回到顶部并居中 */
 @media (max-width: 960px) {
     .home-layout {

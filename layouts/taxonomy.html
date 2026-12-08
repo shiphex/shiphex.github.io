@@ -51,8 +51,9 @@
 {{- end }}
 
 {{- if $terms }}
+{{- $paginator := .Paginate (sort $terms "Weight") }}
 <div class="home-cards">
-    {{- range sort $terms "Weight" }}
+    {{- range $paginator.Pages }}
     {{- $pages := .Pages }}
     <a class="home-card" href="{{ .RelPermalink }}">
         <span class="home-card-kicker">专栏 · 共 {{ len $pages }} 篇</span>
@@ -65,6 +66,12 @@
     </a>
     {{- end }}
 </div>
+
+{{- if gt $paginator.TotalPages 1 }}
+<footer class="page-footer">
+    {{- partial "pagination.html" . }}
+</footer>
+{{- end }}
 {{- else }}
 <p>还没有专栏，给内容加上 <code>column: ["专栏标识"]</code> 即可自动归档。</p>
 {{- end }}

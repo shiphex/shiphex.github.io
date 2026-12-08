@@ -1,0 +1,31 @@
+{{- $paginator := .Paginator }}
+{{- if gt $paginator.TotalPages 1 }}
+<nav class="pagination pagination--numbered" aria-label="分页导航">
+    {{- if $paginator.HasPrev }}
+    <a class="pagination-prev" href="{{ $paginator.Prev.URL | absURL }}" rel="prev" aria-label="上一页">« 上一页</a>
+    {{- end }}
+
+    {{- $current := $paginator.PageNumber }}
+    {{- $total := $paginator.TotalPages }}
+    {{- $last := 0 }}
+    {{- range $paginator.Pagers }}
+    {{- $n := .PageNumber }}
+    {{- $show := or (eq $n 1) (eq $n $total) (and (ge $n (sub $current 2)) (le $n (add $current 2))) }}
+    {{- if $show }}
+    {{- if and (gt $last 0) (gt (sub $n $last) 1) }}
+    <span class="pagination-gap" aria-hidden="true">…</span>
+    {{- end }}
+    {{- if eq $n $current }}
+    <span class="pagination-number is-current" aria-current="page">{{ $n }}</span>
+    {{- else }}
+    <a class="pagination-number" href="{{ .URL | absURL }}" aria-label="第 {{ $n }} 页">{{ $n }}</a>
+    {{- end }}
+    {{- $last = $n }}
+    {{- end }}
+    {{- end }}
+
+    {{- if $paginator.HasNext }}
+    <a class="pagination-next" href="{{ $paginator.Next.URL | absURL }}" rel="next" aria-label="下一页">下一页 »</a>
+    {{- end }}
+</nav>
+{{- end }}

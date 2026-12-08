@@ -35,8 +35,16 @@
 {{- $pages := $demos | append $notes }}
 
 {{- if $pages }}
-<div class="home-cards">
-    {{- range $pages }}
+{{- $isColumn := eq .Data.Singular "column" }}
+{{- $list := $pages }}
+{{- $paginator := false }}
+{{- if not $isColumn }}
+{{- $paginator = .Paginate $pages }}
+{{- $list = $paginator.Pages }}
+{{- end }}
+{{- $cardsClass := cond $isColumn "home-cards column-cards" "home-cards" }}
+<div class="{{ $cardsClass }}">
+    {{- range $list }}
     <a class="home-card" href="{{ .RelPermalink }}">
         <span class="home-card-kicker">{{ with .CurrentSection }}{{ .Title }}{{ end }}</span>
         <span class="home-card-title">{{ .Title }}</span>
@@ -47,6 +55,14 @@
     </a>
     {{- end }}
 </div>
+
+{{- with $paginator }}
+{{- if gt .TotalPages 1 }}
+<footer class="page-footer">
+    {{- partial "pagination.html" $ }}
+</footer>
+{{- end }}
+{{- end }}
 {{- end }}
 
 {{- end }}{{/* end main */ -}}

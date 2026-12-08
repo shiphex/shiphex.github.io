@@ -34,12 +34,7 @@ pagerSize = 10
 env = "production"
 description = "Hao Zhou 的个人作品集 —— Embedded Systems · AI Systems · Edge Intelligence（嵌入式系统、AI 系统与端侧智能）"
 author = "Hao Zhou"
-keywords = [
-  "嵌入式系统", "Embedded Linux", "RT-Linux", "设备驱动", "通信总线",
-  "AI 系统", "模型推理", "端侧部署", "量化", "性能优化",
-  "Agent Harness", "RAG", "LoRA", "数据集构建",
-  "SDD", "Benchmark", "Trace", "具身智能", "机器人控制",
-]
+keywords = ["嵌入式", "端侧 AI", "ESP32", "STM32", "TFLite", "ONNX", "技术文章"]
 DateFormat = "2006-01-02"
 
 # 深浅色：跟随系统，同时保留右上角手动切换按钮

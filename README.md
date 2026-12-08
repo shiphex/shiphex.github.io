@@ -1,10 +1,10 @@
 # Personal Homepage
 
-「Embedded Systems · AI Systems · Edge Intelligence（嵌入式系统、AI 系统与端侧智能）」个人作品集：真实工程项目、技术文档与踩坑复盘。
+「嵌入式 + 端侧 AI」个人作品集：真实工程项目、技术文档与踩坑复盘。
 
 当前技术栈：**[Hugo](https://gohugo.io/) + [PaperMod](https://github.com/adityatelange/hugo-PaperMod)**，纯静态生成，部署到 GitHub Pages。不再依赖 Python、MkDocs、uv 或 `gh-pages` 分支。
 
-- 首页：左侧粘性 Profile 名片 + 右侧长期定位、技术方向与核心交付卡片
+- 首页：左侧粘性 Profile 名片 + 右侧技能表与核心交付卡片
 - 顶部导航：首页 / 专栏 / 项目 / 文章 / 时间轴归档 / 搜索
 - 专栏：用 `columns` taxonomy 把项目与文章组成合集（类似 B 站合集 / 知乎专栏）
 - 深浅色：跟随系统自动切换，保留手动切换按钮

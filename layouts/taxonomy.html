@@ -1,0 +1,73 @@
+{{- define "main" }}
+
+{{- if and .Title (ne .Type "columns") }}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+        {{ .Description }}
+    </div>
+    {{- end }}
+</header>
+
+<ul class="terms-tags">
+    {{- $type := .Type }}
+    {{- range $key, $value := .Data.Terms.Alphabetical }}
+        {{- $name := .Name }}
+        {{- $count := .Count }}
+        {{- with site.GetPage (printf "/%s/%s" $type $name) }}
+        <li>
+            <a href="{{ .Permalink }}">{{ .LinkTitle }} <sup><strong><sup>{{ $count }}</sup></strong></sup></a>
+        </li>
+        {{- end }}
+    {{- end }}
+</ul>
+{{- else }}
+{{- /* 专栏合集列表：以卡片展示每个专栏的主线与收录数量 */ -}}
+{{- $type := .Type }}
+{{- $terms := slice }}
+{{- range $key, $count := .Data.Terms }}
+    {{- with site.GetPage (printf "/%s/%s" $type $key) }}
+        {{- $terms = $terms | append . }}
+    {{- end }}
+{{- end }}
+
+{{- if .Title }}
+<header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+        {{ .Description | markdownify }}
+    </div>
+    {{- end }}
+</header>
+{{- end }}
+
+{{- with .Content }}
+<div class="post-content md-content">
+    {{ . }}
+</div>
+{{- end }}
+
+{{- if $terms }}
+<div class="home-cards">
+    {{- range sort $terms "Weight" }}
+    {{- $pages := .Pages }}
+    <a class="home-card" href="{{ .RelPermalink }}">
+        <span class="home-card-kicker">专栏 · 共 {{ len $pages }} 篇</span>
+        <span class="home-card-title">{{ .Title }}</span>
+        <span class="home-card-summary">{{ with .Params.description }}{{ . | plainify }}{{ else }}{{ .Summary | plainify }}{{ end }}</span>
+        <span class="home-card-tags">
+            <span>项目 {{ len (where $pages "Section" "demos") }}</span>
+            <span>文章 {{ len (where $pages "Section" "notes") }}</span>
+        </span>
+    </a>
+    {{- end }}
+</div>
+{{- else }}
+<p>还没有专栏，给内容加上 <code>column: ["专栏标识"]</code> 即可自动归档。</p>
+{{- end }}
+{{- end }}
+
+{{- end }}{{/* end main */ -}}

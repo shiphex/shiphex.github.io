@@ -1,0 +1,52 @@
+{{- define "main" }}
+
+<header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>
+        {{ .Title }}
+        {{- if and (eq .Data.Singular "column") }}
+        <span class="column-count">共 {{ len .Pages }} 篇</span>
+        {{- end }}
+        {{- with .OutputFormats.Get "rss" }}
+        <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 11a9 9 0 0 1 9 9" />
+                <path d="M4 4a16 16 0 0 1 16 16" />
+                <circle cx="5" cy="19" r="1" />
+            </svg>
+        </a>
+        {{- end }}
+    </h1>
+    {{- if .Description }}
+    <div class="post-description">
+        {{ .Description | markdownify }}
+    </div>
+    {{- end }}
+</header>
+
+{{- with .Content }}
+<div class="post-content md-content">
+    {{ . }}
+</div>
+{{- end }}
+
+{{- $demos := (where .Pages "Section" "demos").ByWeight }}
+{{- $notes := (where .Pages "Section" "notes").ByWeight }}
+{{- $pages := $demos | append $notes }}
+
+{{- if $pages }}
+<div class="home-cards">
+    {{- range $pages }}
+    <a class="home-card" href="{{ .RelPermalink }}">
+        <span class="home-card-kicker">{{ with .CurrentSection }}{{ .Title }}{{ end }}</span>
+        <span class="home-card-title">{{ .Title }}</span>
+        <span class="home-card-summary">{{ with .Params.summary }}{{ . | plainify }}{{ else }}{{ .Summary | plainify }}{{ end }}</span>
+        {{- with .Params.tags }}
+        <span class="home-card-tags">{{ range . }}<span>#{{ . }}</span>{{ end }}</span>
+        {{- end }}
+    </a>
+    {{- end }}
+</div>
+{{- end }}
+
+{{- end }}{{/* end main */ -}}

@@ -5,7 +5,8 @@
 当前技术栈：**[Hugo](https://gohugo.io/) + [PaperMod](https://github.com/adityatelange/hugo-PaperMod)**，纯静态生成，部署到 GitHub Pages。不再依赖 Python、MkDocs、uv 或 `gh-pages` 分支。
 
 - 首页：左侧粘性 Profile 名片 + 右侧技能表与核心交付卡片
-- 顶部导航：首页 / 项目 / 文章 / 时间轴归档 / 搜索
+- 顶部导航：首页 / 专栏 / 项目 / 文章 / 时间轴归档 / 搜索
+- 专栏：用 `columns` taxonomy 把项目与文章组成合集（类似 B 站合集 / 知乎专栏）
 - 深浅色：跟随系统自动切换，保留手动切换按钮
 - 代码块：Chroma 语法高亮 + 一键复制
 - 内容系统：标签、分类、按年月归档、Fuse.js 全文搜索
@@ -137,15 +138,18 @@ hugo --gc --minify
 │   ├── archives.md              # 时间轴归档页（layout: archives）
 │   ├── demos/
 │   │   ├── _index.md            # 项目栏目说明
-│   │   └── demo-01/
-│   │       ├── index.md         # 项目正文
-│   │       └── demo-01-demo.gif # Page Bundle 图片，相对路径引用
+│   │   └── demo-02/
+│   │       └── index.md         # 项目正文
 │   ├── notes/
 │   │   ├── _index.md
-│   │   └── note-01/
-│   │       └── index.md
+│   │   └── minimind/            # 从 00_Note 自动同步（git 忽略，构建前生成）
+│   ├── columns/
+│   │   ├── _index.md            # 专栏总览页
+│   │   └── minimind/_index.md   # 单个专栏的标题/简介/排序
 │   ├── tags/_index.md           # 标签索引页（中文标题）
 │   └── categories/_index.md     # 分类索引页（中文标题）
+├── scripts/
+│   └── import_minimind_notes.py # 把 minimind_reproduce/00_Note 同步为「文章」
 ├── static/
 │   ├── images/avatar.jpg        # Profile 头像
 │   └── favicon.*                # 站点图标
@@ -153,8 +157,11 @@ hugo --gc --minify
 │   └── custom.css               # 首页卡片、提示框、归档样式
 ├── layouts/
 │   ├── home.html                # 左侧 Profile + 右侧正文
-│   └── _partials/
-│       └── header.html          # 自定义顶栏：导航 + 主题切换，不显示姓名
+│   ├── taxonomy.html            # 专栏总览（卡片）；其他 taxonomy 保持标签云
+│   ├── term.html                # 专栏/标签详情：项目与文章卡片
+│   ├── _partials/
+│   │   ├── extend_post_content.html  # 文末「收录于专栏」
+│   │   └── header.html          # 自定义顶栏：导航 + 主题切换，不显示姓名
 │   └── _shortcodes/
 │       ├── alert.html           # MkDocs admonition 的替代
 │       └── home-cards.html      # 首页核心交付卡片
@@ -185,6 +192,40 @@ Hugo 会把它输出为带 `baseURL` 的地址，例如：
 ```text
 https://<user>.github.io/<repo>/demos/demo-02/demo-02-demo.gif
 ```
+
+### 同步 minimind 的 00_Note 笔记
+
+「文章」中的 minimind 笔记不手工维护，构建前从
+[shiphex/minimind_reproduce](https://github.com/shiphex/minimind_reproduce) 的 `00_Note/` 生成：
+
+```bash
+git clone https://github.com/shiphex/minimind_reproduce.git external/minimind_reproduce
+python scripts/import_minimind_notes.py   # 输出 content/notes/minimind/
+```
+
+- 脚本会为每篇笔记补齐 front matter（标题、首提交日期、标签、摘要）、去掉正文首个一级标题、
+  把相对图片路径改写为 GitHub raw 链接。
+- `external/minimind_reproduce/` 与 `content/notes/minimind/` 都被 `.gitignore` 忽略，
+  不需要提交生成结果；`python scripts/import_minimind_notes.py` 会整体重建该目录。
+- 生成的笔记使用 `math: true` 加载 KaTeX，`homeCard: false` 避免首页卡片被刷屏。
+- CI 每次构建都会重新克隆笔记仓库；工作流还配置了每日定时构建，仓库更新后文章会自动跟进。
+- 新增笔记若需要更友好的标题 / 标签 / slug，在脚本的 `META` 字典中补一条即可。
+
+### 专栏
+
+「专栏」用 Hugo 的 taxonomy 实现，类似 B 站合集 / 知乎专栏：内容加上
+`columns: ["专栏标识"]` 就会自动汇入对应专栏，不需要手工维护列表。
+
+```yaml
+# 任意项目或文章
+columns: ["minimind"]
+```
+
+- 新增专栏：在 `content/columns/<标识>/_index.md` 里设置 `title`、`description`、`weight`，
+  正文可写专栏导语；专栏页会按 `weight` 排序并展示收录内容。
+- 目前已有 `minimind`（minimind 复现）专栏，系列笔记由同步脚本自动打上
+  `columns: ["minimind"]`；新增专栏时同步添加 `content/columns/<标识>/_index.md`。
+- 项目与文章页会在文末显示「收录于专栏」入口；专栏页先列项目、再列文章。
 
 ### 标准 Front Matter
 
@@ -340,8 +381,6 @@ git push origin --delete gh-pages
 
 | 位置 | 内容 |
 | --- | --- |
-| `content/demos/demo-01/index.md` | 实测指标、真实演示 GIF、代码细节 |
-| `content/notes/note-01/index.md` | 真实排查过程与结论 |
 | `hugo.toml` → `params.profileMode.subtitle` | 个人定位文案 |
 | `hugo.toml` → `baseURL` | 本地回退地址，CI 会覆盖 |
 

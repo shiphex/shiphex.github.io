@@ -1,5 +1,6 @@
 {{- $sections := site.Params.mainSections | default (slice "demos" "notes") -}}
 {{- $pages := where site.RegularPages "Section" "in" $sections -}}
+{{- $pages = where $pages "Params.homeCard" "ne" false -}}
 {{- with $pages.ByWeight }}
 <div class="home-cards">
   {{- range . }}

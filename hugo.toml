@@ -22,6 +22,7 @@ home = ["HTML", "RSS", "JSON"]
 [taxonomies]
 tag = "tags"
 category = "categories"
+column = "columns"
 
 [pagination]
 pagerSize = 10
@@ -104,6 +105,11 @@ url = "/"
 weight = 10
 
 [[menu.main]]
+name = "专栏"
+url = "/columns/"
+weight = 15
+
+[[menu.main]]
 name = "项目"
 url = "/demos/"
 weight = 20
@@ -139,6 +145,13 @@ weight = 50
       table = true
       taskList = true
       typographer = true
+
+    # 保留 $...$ / $$...$$ 数学公式原文，交给页面里的 KaTeX 渲染
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)'], ['$', '$']]
 
   # PaperMod 要求 noClasses = false，配色由主题自带的 Chroma 样式提供
   [markup.highlight]

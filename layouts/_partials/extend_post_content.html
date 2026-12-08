@@ -1,0 +1,10 @@
+{{- with .Params.columns }}
+<div class="post-columns">
+    <span class="post-columns-label">收录于专栏</span>
+    {{- range . }}
+    {{- with site.GetPage (printf "/columns/%s" .) }}
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- end }}
+    {{- end }}
+</div>
+{{- end }}
